@@ -50,13 +50,34 @@ function App() {
         fetch(`${API_URL}/testimonials`),
         fetch(`${API_URL}/stats`)
       ])
-      setProperties(await propRes.json())
-      setServices(await servRes.json())
-      setTestimonials(await testRes.json())
-      setStats(await statRes.json())
+      if (propRes.ok) setProperties(await propRes.json())
+      if (servRes.ok) setServices(await servRes.json())
+      if (testRes.ok) setTestimonials(await testRes.json())
+      if (statRes.ok) setStats(await statRes.json())
     } catch (err) {
       console.error('Failed to fetch data:', err)
+      setFallbackData()
     }
+  }
+
+  const setFallbackData = () => {
+    setProperties([
+      { id: 1, title: "Luxury 2BHK in Koregaon Park", price: 25000, location: "Koregaon Park, Pune", beds: 2, baths: 2, sqft: 1200, image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600", tag: "Featured" },
+      { id: 2, title: "Cozy Studio in Khadki", price: 18000, location: "Khadki, Pune", beds: 1, baths: 1, sqft: 550, image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600", tag: "Available Now" },
+      { id: 3, title: "Spacious 3BHK in Baner", price: 35000, location: "Baner, Pune", beds: 3, baths: 2, sqft: 1800, image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600", tag: "New Listing" }
+    ])
+    setServices([
+      { id: 1, icon: "search", title: "Property Search", description: "Find your perfect flat from our curated collection" },
+      { id: 2, icon: "handshake", title: "Brokerage Services", description: "Professional guidance throughout the rental process" },
+      { id: 3, icon: "file-contract", title: "Documentation", description: "Complete paperwork assistance" },
+      { id: 4, icon: "home", title: "Move-in Assistance", description: "End-to-end support for your new home" }
+    ])
+    setTestimonials([
+      { id: 1, text: "NestFinders made my flat search incredibly easy!", name: "Rahul Kumar", role: "Software Engineer", initials: "RK" },
+      { id: 2, text: "Found a great place near my college. Highly recommended!", name: "Anjali Patil", role: "MBA Student", initials: "AP" },
+      { id: 3, text: "Professional, transparent, and reliable service.", name: "Suresh Mehta", role: "Business Owner", initials: "SM" }
+    ])
+    setStats({ properties: 500, tenants: 1200, years: 15, satisfaction: 98 })
   }
 
   const handleFormSubmit = async (e) => {
