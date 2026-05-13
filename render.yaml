@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: trial-broker-backend
+    repo: https://github.com/ansh-vijayvarigiya/trial-broker-app
+    branch: master
+    root: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port 8000
+    env:
+      - key: PYTHON_VERSION
+        value: "3.13"
